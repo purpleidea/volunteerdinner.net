@@ -81,6 +81,21 @@ review both translations, and add any current flyer or sponsor acknowledgements.
 Do not promise registration arrangements, accessibility, delivery, dietary
 accommodations, or donation receipts without confirmation from the team.
 
+Turkey donation progress
+------------------------
+
+Update `current` under `[turkeys]` in `data/donations/2026.toml` as turkeys are
+donated. Hugo redraws the thermometer on the home and Donate pages and under
+the active year on the Donors pages in both languages. `minimum` sets the
+bottom of the scale, `increment` sets the tick spacing, and `goal` sets the top.
+The splash appears when `current` exceeds `goal`.
+
+For a new dinner, create a matching `data/donations/<year>.toml` with that
+year's tally and goal. Earlier years with a tally appear on the Donors pages
+under their own year, with a smaller thermometer and a final total. Use
+`current` for the final count. For those years, omit `goal` if the target is
+unknown.
+
 Donor acknowledgements
 ---------------------
 

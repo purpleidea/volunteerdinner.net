@@ -49,8 +49,9 @@
 		</div>
 	</section>
 </div>
+{{ $turkeyProgress := partial "turkey-progress.html" (string .Site.Params.activeYear) }}
 <section class="turkey-section">
-	<div class="container turkey-inner">
+	<div class="container turkey-inner{{ if $turkeyProgress }} turkey-inner-with-progress{{ end }}">
 		<div>
 			<p class="eyebrow">{{ i18n "turkey_eyebrow" }}</p>
 			<h2>{{ .Params.turkey_heading }}</h2>
@@ -59,6 +60,7 @@
 			<p class="lead">{{ .Params.turkey_body }}</p>
 			{{ with .Site.GetPage "/donate" }}<a class="button button-light" href="{{ .RelPermalink }}">{{ i18n "turkey_link" }} <span aria-hidden="true">↗</span></a>{{ end }}
 		</div>
+		{{ $turkeyProgress }}
 	</div>
 </section>
 <div class="container">

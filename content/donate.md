@@ -22,6 +22,11 @@ We typically need around 50 to 70 turkeys. There isn’t enough oven time in our
 kitchen to cook them all, so we depend on people in the community to cook and
 donate them.
 
+With smaller turkeys due to shrinkflation and more meals to serve, we’re aiming
+higher this year.
+
+{{< turkey-progress >}}
+
 Cooked turkeys are usually brought in on December 24. Volunteers break them
 down that day and warm the meat for service on December 25.
 
