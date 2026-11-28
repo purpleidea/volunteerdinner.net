@@ -1,0 +1,4 @@
+[turkeys]
+	current = 65
+	minimum = 0
+	increment = 10
