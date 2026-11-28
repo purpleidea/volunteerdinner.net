@@ -54,6 +54,20 @@
 	other = "A special way to help"
 [turkey_link]
 	other = "About donating a turkey"
+[turkey_progress_title]
+	other = "Turkey donations"
+[turkey_progress_count]
+	one = "turkey donated so far"
+	other = "turkeys donated so far"
+[turkey_progress_total]
+	one = "turkey donated in total"
+	other = "turkeys donated in total"
+[turkey_progress_goal]
+	other = "Goal of {{ .Goal }} turkeys"
+[turkey_progress_reached]
+	other = "Goal reached. Thank you!"
+[turkey_progress_exceeded]
+	other = "Goal surpassed. Thank you!"
 [story_eyebrow]
 	other = "At the heart of it"
 [contact_heading]

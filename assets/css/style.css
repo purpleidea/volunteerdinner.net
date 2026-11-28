@@ -144,6 +144,61 @@ h3 { font-size: 1.75rem; line-height: 1.25; }
 .turkey-inner .lead { color: #e1e8dc; margin-bottom: 2rem; }
 .button-light { color: var(--green); background: var(--paper); }
 .button-light:hover { background: #e7e8d7; }
+.turkey-inner-with-progress { row-gap: 1.25rem; align-items: center; }
+.turkey-inner-with-progress > :first-child { align-self: end; }
+.turkey-inner-with-progress > :nth-child(2) { align-self: start; }
+.turkey-inner-with-progress > .donation-thermometer { grid-area: 1 / 2 / span 2; }
+.donation-thermometer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+	align-items: center;
+	gap: clamp(.5rem, 2vw, 1.5rem);
+	padding: clamp(1rem, 3vw, 2rem);
+	background: #fffaf1;
+	color: var(--ink);
+	border: 1px solid #dfd2be;
+	border-radius: 3px;
+	box-shadow: 0 8px 24px #243c3212;
+	break-inside: avoid;
+}
+.prose .donation-thermometer { margin-block: 1.5rem; }
+.donation-thermometer h3 { font-size: clamp(1.15rem, 2.5vw, 1.8rem); }
+.donation-thermometer-copy .donation-thermometer-count { margin-block: .75rem; color: inherit; line-height: 1.35; }
+.donation-thermometer-count strong {
+	display: block;
+	color: #962e2f;
+	font: 400 clamp(2.85rem, 6vw, 5.2rem)/1 Georgia, "Times New Roman", serif;
+	font-variant-numeric: lining-nums tabular-nums;
+	margin-bottom: .2rem;
+	overflow-wrap: anywhere;
+}
+.donation-thermometer-copy .donation-thermometer-goal {
+	margin: 0;
+	border-top: 1px solid #dfd2be;
+	padding-top: .75rem;
+	color: var(--muted);
+}
+.donation-thermometer-copy .donation-thermometer-status { margin: .5rem 0 0; color: #962e2f; font-weight: 700; }
+.donation-thermometer-art {
+	display: block;
+	justify-self: center;
+	width: min(100%, 11rem);
+	height: auto;
+	background: radial-gradient(ellipse at 48% 61%, #f4e8d6, transparent 70%);
+}
+.donation-thermometer-scale path { stroke: #997e6b; stroke-linecap: round; }
+.donation-thermometer-scale text {
+	fill: #634d42;
+	font: 13px Arial, Helvetica, sans-serif;
+	dominant-baseline: middle;
+}
+.donation-thermometer-past {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 6.5rem);
+	max-width: 24rem;
+	padding: clamp(.75rem, 2vw, 1.25rem);
+}
+.donation-thermometer-past h3 { font-size: 1.25rem; }
+.donation-thermometer-past .donation-thermometer-count strong { font-size: 3rem; }
 .story { max-width: 49rem; text-align: center; margin-inline: auto; }
 .story .eyebrow { color: var(--rust); margin-bottom: 1rem; }
 .story .lead { color: var(--muted); margin-top: 1.5rem; }
@@ -237,6 +292,7 @@ h3 { font-size: 1.75rem; line-height: 1.25; }
 	.facts dd { font-size: 1.2rem; }
 	.event-notice { flex-direction: column; align-items: flex-start; gap: 1rem; }
 	.welcome, .turkey-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+	.turkey-inner-with-progress > .donation-thermometer { grid-area: auto; }
 	.section-space { padding-block: 3rem; }
 	.participate { padding-top: 0; }
 	.ways { grid-template-columns: 1fr; gap: 2rem; }

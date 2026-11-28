@@ -54,6 +54,20 @@
 	other = "Une aide précieuse"
 [turkey_link]
 	other = "Offrir une dinde"
+[turkey_progress_title]
+	other = "Dons de dindes"
+[turkey_progress_count]
+	one = "dinde offerte à ce jour"
+	other = "dindes offertes à ce jour"
+[turkey_progress_total]
+	one = "dinde offerte au total"
+	other = "dindes offertes au total"
+[turkey_progress_goal]
+	other = "Objectif de {{ .Goal }} dindes"
+[turkey_progress_reached]
+	other = "Objectif atteint. Merci!"
+[turkey_progress_exceeded]
+	other = "Objectif dépassé. Merci!"
 [story_eyebrow]
 	other = "Au cœur du dîner"
 [contact_heading]

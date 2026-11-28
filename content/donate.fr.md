@@ -24,6 +24,11 @@ Il nous faut habituellement environ 50 à 70 dindes. Notre cuisine ne dispose pa
 du temps de cuisson nécessaire pour toutes les préparer. Nous comptons donc
 sur des gens de la communauté pour les cuire et les offrir.
 
+Avec des dindes plus petites en raison de la réduflation et plus de repas à
+servir, nous visons plus haut cette année.
+
+{{< turkey-progress >}}
+
 Les dindes cuites sont habituellement livrées le 24 décembre. Les bénévoles les
 découpent le jour même et réchauffent la viande pour le service du 25 décembre.
 

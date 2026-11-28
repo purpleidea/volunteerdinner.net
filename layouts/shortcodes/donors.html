@@ -1,15 +1,24 @@
 {{ $language := .Page.Language.Name }}
+{{ $activeYear := string .Page.Site.Params.activeYear }}
+{{ $donorRecords := hugo.Data.donors | default dict }}
 {{ $years := slice }}
-{{ range $year, $donors := hugo.Data.donors }}
+{{ range $year, $donors := $donorRecords }}
 	{{ if or $donors.organizations $donors.individuals }}
-		{{ $years = $years | append (dict "year" $year "donors" $donors) }}
+		{{ $years = $years | append $year }}
 	{{ end }}
 {{ end }}
-{{ range sort $years "year" "desc" }}
-{{ $year := .year }}
-{{ $donors := .donors }}
-<section aria-labelledby="donors-{{ .year }}">
-	<h2 id="donors-{{ .year }}">{{ .year }}</h2>
+{{ $hasDonors := gt (len $years) 0 }}
+{{ $campaignYears := slice }}
+{{ range $year, $campaign := hugo.Data.donations }}
+	{{ if and (le $year $activeYear) $campaign.turkeys }}
+		{{ $campaignYears = $campaignYears | append $year }}
+	{{ end }}
+{{ end }}
+{{ range $year := sort (union $years $campaignYears) "value" "desc" }}
+{{ $donors := index $donorRecords $year | default dict }}
+<section aria-labelledby="donors-{{ $year }}">
+	<h2 id="donors-{{ $year }}">{{ $year }}</h2>
+	{{ if in $campaignYears $year }}{{ partial "turkey-progress.html" $year }}{{ end }}
 	{{ range $group := slice "organizations" "individuals" }}
 	{{ with index $donors $group }}
 	<section class="donor-group" aria-labelledby="donors-{{ $year }}-{{ $group }}">
@@ -47,6 +56,7 @@
 	{{ end }}
 	{{ end }}
 </section>
-{{ else }}
+{{ end }}
+{{ if not $hasDonors }}
 <p>{{ i18n "donors_empty" }}</p>
 {{ end }}

@@ -1,0 +1,90 @@
+{{- $year := . -}}
+{{- $past := ne $year (string site.Params.activeYear) -}}
+{{- with index hugo.Data.donations $year -}}
+{{- with .turkeys -}}
+{{- $current := int .current -}}
+{{- $minimum := int .minimum -}}
+{{- $increment := int .increment -}}
+{{- $goal := int .goal -}}
+{{- $hasGoal := isset . "goal" -}}
+{{- if or (lt $current 0) (lt $minimum 0) (le $increment 0) (and (or $hasGoal (not $past)) (le $goal $minimum)) -}}
+	{{- errorf "Invalid turkey donation scale in data/donations/%s.toml: use nonnegative counts, a positive increment, and a goal above the minimum. Only past years may omit the goal" $year -}}
+{{- else -}}
+{{- $maximum := $goal -}}
+{{- $boundedCount := int (math.Max $minimum $current) -}}
+{{- if not $hasGoal -}}
+	{{- /* End at the next scale tick when there is no recorded goal. */ -}}
+	{{- $maximum = add $minimum (mul $increment (add 1 (div (sub $boundedCount $minimum) $increment))) -}}
+{{- end -}}
+{{- $span := sub $maximum $minimum -}}
+{{- $fill := div (sub (math.Min $maximum $boundedCount) $minimum) (float $span) -}}
+{{- $level := sub 214 (mul 150 $fill) -}}
+{{- $exceeded := and $hasGoal (gt $current $goal) -}}
+{{- $liquidID := printf "turkey-thermometer-liquid-%s" $year -}}
+{{- /* Keep dense scales legible by using a multiple of the configured increment. */ -}}
+{{- $step := mul $increment (add 1 (div (div (sub $span 1) $increment) 20)) -}}
+{{- $tickSpacing := mul 150 (div (float $step) $span) -}}
+<section class="donation-thermometer{{ if $past }} donation-thermometer-past{{ end }}" aria-labelledby="turkey-progress-heading-{{ $year }}">
+	<div class="donation-thermometer-copy">
+		<h3 id="turkey-progress-heading-{{ $year }}">{{ i18n "turkey_progress_title" }}</h3>
+		<p class="donation-thermometer-count">
+			<strong>{{ lang.FormatNumber 0 $current }}</strong>
+			{{ i18n (cond $past "turkey_progress_total" "turkey_progress_count") $current }}
+		</p>
+		{{ if $hasGoal }}
+		<p class="donation-thermometer-goal">{{ i18n "turkey_progress_goal" (dict "Goal" (lang.FormatNumber 0 $goal)) }}</p>
+		{{ end }}
+		{{ if $exceeded }}
+		<p class="donation-thermometer-status">{{ i18n "turkey_progress_exceeded" }}</p>
+		{{ else if and $hasGoal (eq $current $goal) }}
+		<p class="donation-thermometer-status">{{ i18n "turkey_progress_reached" }}</p>
+		{{ end }}
+	</div>
+	<svg class="donation-thermometer-art" viewBox="0 0 174 266" width="174" height="266" aria-hidden="true" focusable="false">
+		<defs>
+			<linearGradient id="{{ $liquidID }}">
+				<stop stop-color="#922b2c"/>
+				<stop offset=".4" stop-color="#c94a3b"/>
+				<stop offset="1" stop-color="#a32b31"/>
+			</linearGradient>
+		</defs>
+		<ellipse cx="82" cy="250" rx="46" ry="7" fill="#e8d5be" opacity=".65"/>
+		<path d="M66 214V64a16 16 0 0 1 32 0v150a28 28 0 1 1-32 0Z" fill="#fffaf2" stroke="#b38f75" stroke-width="1.5"/>
+		<rect x="73" y="59" width="18" height="171" rx="9" fill="#eee0cf"/>
+		{{ if gt $fill 0.0 }}
+		<path d="M73 {{ $level }}q9 4 18 0V233H73Z" fill="url(#{{ $liquidID }})"/>
+		<path d="M77 {{ add $level 4 }}V228" stroke="#ffb294" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+		{{ end }}
+		<circle cx="82" cy="237" r="21" fill="url(#{{ $liquidID }})"/>
+		{{/* Turkey engraving */}}
+		<path d="M82 244c-8 0-14-5-14-11a3 3 0 0 1 5-2 3 3 0 0 1 6-3 3 3 0 0 1 5 1m-11 2 6 9m0-12 3 9" fill="none" stroke="#ffe0b6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M76 244c0-4 3-7 7-7h2l1-4a3 3 0 0 1 6 0l3 1-3 2v3a5 5 0 0 1-5 5Z" fill="#ffe0b6"/>
+		<path d="M82 244v3m4-3v3" stroke="#ffe0b6" stroke-width="1.5" stroke-linecap="round"/>
+		<g class="donation-thermometer-scale">
+			<path d="M105 64h14"/>
+			{{ if not $past }}<text x="125" y="64">{{ lang.FormatNumber 0 $maximum }}</text>{{ end }}
+			{{ range seq $minimum $step (sub $maximum 1) }}
+			{{- $y := sub 214 (mul 150 (div (float (sub . $minimum)) $span)) -}}
+			{{- $label := or (eq . $minimum) (and (ge $tickSpacing 18) (ge (sub $y 64) 18)) }}
+			<path d="M105 {{ $y }}h{{ if $label }}14{{ else }}8{{ end }}"/>
+			{{ if and $label (not $past) }}<text x="125" y="{{ $y }}">{{ lang.FormatNumber 0 . }}</text>{{ end }}
+			{{ end }}
+		</g>
+		{{ if $exceeded }}
+		<g class="donation-thermometer-splash">
+			<path d="M73 65c1-11-3-17-17-24-10-5-15-11-10-15 5-5 13 2 21 10 7 7 11 14 13 19 1-9-2-16-5-25-3-8 1-15 7-14 8 1 10 11 7 20-2 7-3 12-1 19 3-8 8-12 17-17 7-4 16-5 18 0 2 5-5 8-15 11-10 4-16 9-17 16Z" fill="url(#{{ $liquidID }})"/>
+			<path d="M78 61c1-10-5-17-11-23m17 20c-2-10 3-19 2-27m7 25c5-6 12-9 18-11" fill="none" stroke="#ffd0a8" stroke-linecap="round" stroke-width="1.5" opacity=".8"/>
+			<path d="M39 24c-4-7-12-9-13-4-2 4 5 6 13 4Zm60-4c7-4 11-11 7-13-5-3-7 4-7 13Zm27 11c8 2 16-1 15-6-2-5-10 0-15 6Z" fill="#b73735"/>
+			<g fill="#bb7c40">
+				<path d="M50 7l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM151 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+				<circle cx="66" cy="13" r="2"/>
+				<circle cx="118" cy="16" r="2.5"/>
+				<circle cx="36" cy="39" r="2.5"/>
+			</g>
+		</g>
+		{{ end }}
+	</svg>
+</section>
+{{- end -}}
+{{- end -}}
+{{- end -}}
