@@ -179,6 +179,12 @@ h3 { font-size: 1.75rem; line-height: 1.25; }
 	color: var(--muted);
 }
 .donation-thermometer-copy .donation-thermometer-status { margin: .5rem 0 0; color: #962e2f; font-weight: 700; }
+.donation-thermometer-copy .donation-thermometer-updated {
+	margin: .75rem 0 0;
+	color: var(--muted);
+	font-size: .8125rem;
+	line-height: 1.4;
+}
 .donation-thermometer-art {
 	display: block;
 	justify-self: center;

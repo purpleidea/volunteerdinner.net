@@ -90,6 +90,10 @@ the active year on the Donors pages in both languages. `minimum` sets the
 bottom of the scale, `increment` sets the tick spacing, and `goal` sets the top.
 The splash appears when `current` exceeds `goal`.
 
+The active year's update time uses the tally file's modification time, shown in
+Montreal time. The GitHub Pages build sets each tally file's modification time
+to its latest Git commit time before Hugo runs.
+
 For a new dinner, create a matching `data/donations/<year>.toml` with that
 year's tally and goal. Earlier years with a tally appear on the Donors pages
 under their own year, with a smaller thermometer and a final total. Use

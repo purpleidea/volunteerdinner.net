@@ -1,5 +1,6 @@
 {{- $year := . -}}
 {{- $past := ne $year (string site.Params.activeYear) -}}
+{{- $tally := printf "data/donations/%s.toml" $year -}}
 {{- with index hugo.Data.donations $year -}}
 {{- with .turkeys -}}
 {{- $current := int .current -}}
@@ -8,7 +9,7 @@
 {{- $goal := int .goal -}}
 {{- $hasGoal := isset . "goal" -}}
 {{- if or (lt $current 0) (lt $minimum 0) (le $increment 0) (and (or $hasGoal (not $past)) (le $goal $minimum)) -}}
-	{{- errorf "Invalid turkey donation scale in data/donations/%s.toml: use nonnegative counts, a positive increment, and a goal above the minimum. Only past years may omit the goal" $year -}}
+	{{- errorf "Invalid turkey donation scale in %s: use nonnegative counts, a positive increment, and a goal above the minimum. Only past years may omit the goal" $tally -}}
 {{- else -}}
 {{- $maximum := $goal -}}
 {{- $boundedCount := int (math.Max $minimum $current) -}}
@@ -38,6 +39,13 @@
 		<p class="donation-thermometer-status">{{ i18n "turkey_progress_exceeded" }}</p>
 		{{ else if and $hasGoal (eq $current $goal) }}
 		<p class="donation-thermometer-status">{{ i18n "turkey_progress_reached" }}</p>
+		{{ end }}
+		{{ if and (not $past) (os.FileExists $tally) }}
+		{{ $updated := (os.Stat $tally).ModTime | time.In "America/Toronto" }}
+		<p class="donation-thermometer-updated">
+			{{ i18n "turkey_progress_updated" }}
+			<time datetime="{{ $updated.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_medium" $updated }} · {{ time.Format ":time_short" $updated }}</time>
+		</p>
 		{{ end }}
 	</div>
 	<svg class="donation-thermometer-art" viewBox="0 0 174 266" width="174" height="266" aria-hidden="true" focusable="false">
