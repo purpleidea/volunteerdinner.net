@@ -68,6 +68,8 @@
 	other = "Objectif atteint. Merci!"
 [turkey_progress_exceeded]
 	other = "Objectif dépassé. Merci!"
+[turkey_progress_updated]
+	other = "Mis à jour le"
 [story_eyebrow]
 	other = "Au cœur du dîner"
 [contact_heading]

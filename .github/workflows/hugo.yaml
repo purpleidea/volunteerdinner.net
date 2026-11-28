@@ -79,6 +79,13 @@ jobs:
             hugo-
       - name: Build the site
         run: |
+          # A fresh checkout gives every tally file a new modification time.
+          for tally in data/donations/*.toml; do
+            [ -f "$tally" ] || continue
+            updated=$(git log -1 --format=%cI -- "$tally")
+            [ -n "$updated" ] || continue
+            touch -d "$updated" -- "$tally"
+          done
           make build
       - name: Cache save
         id: cache-save

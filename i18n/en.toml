@@ -68,6 +68,8 @@
 	other = "Goal reached. Thank you!"
 [turkey_progress_exceeded]
 	other = "Goal surpassed. Thank you!"
+[turkey_progress_updated]
+	other = "Last updated"
 [story_eyebrow]
 	other = "At the heart of it"
 [contact_heading]
