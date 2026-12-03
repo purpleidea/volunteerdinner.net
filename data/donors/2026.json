@@ -15,6 +15,22 @@
 			},
 			"url": "https://www.concordia.ca/",
 			"logo": ""
+		},
+		{
+			"type": {
+				"en": "Printing",
+				"fr": "Impression"
+			},
+			"name": {
+				"en": "Jonarts Printing",
+				"fr": "Jonarts Printing"
+			},
+			"description": {
+				"en": "Sponsored the printing of the dinner posters.",
+				"fr": "A commandité l’impression des affiches du dîner."
+			},
+			"url": "https://www.jonarts.com/",
+			"logo": "images/jonarts.png"
 		}
 	],
 	"individuals": [
