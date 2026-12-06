@@ -14,9 +14,10 @@ Suivez [ces instructions de cuisson](https://purpleidea.com/misc/how-to-cook-a-t
 ## Y a-t-il des ingrédients à éviter?
 
 Veuillez utiliser uniquement du sel, du poivre et des légumes pour préparer
-votre dinde. N’ajoutez pas de bacon, de lait, de beurre, de soya, d’autres
-viandes ni aucun autre ingrédient. Nous souhaitons ainsi que les personnes
-qui ne peuvent pas consommer ces ingrédients puissent aussi profiter de la dinde.
+votre dinde. N’ajoutez pas de bacon, de lait, de beurre, de soya, de la
+cannelle, d’autres viandes ni aucun autre ingrédient. Nous souhaitons ainsi que
+les personnes qui ne peuvent pas consommer ces ingrédients puissent aussi
+profiter de la dinde.
 
 ## Dois-je découper la dinde? La congeler? Faut-il l’apporter chaude?
 

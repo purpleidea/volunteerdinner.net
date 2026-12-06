@@ -14,8 +14,8 @@ Follow [these cooking instructions](https://purpleidea.com/misc/how-to-cook-a-tu
 ## Are there any ingredients I should not use?
 
 Please use only salt, pepper, and vegetables when preparing your turkey. Do not
-add bacon, milk, butter, soy, other meats, or any other ingredients. This helps
-guests who can’t eat those ingredients enjoy the turkey too.
+add bacon, milk, butter, soy, cinnamon, other meats, or any other ingredients.
+This helps guests who can’t eat those ingredients enjoy the turkey too.
 
 ## Should I carve the turkey? Should I freeze it? Does it need to arrive hot?
 
