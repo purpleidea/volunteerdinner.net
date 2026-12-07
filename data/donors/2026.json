@@ -31,6 +31,22 @@
 			},
 			"url": "https://www.jonarts.com/",
 			"logo": "images/jonarts.png"
+		},
+		{
+			"type": {
+				"en": "Sponsor",
+				"fr": "Commanditaire"
+			},
+			"name": {
+				"en": "Aramark",
+				"fr": "Aramark"
+			},
+			"description": {
+				"en": "Supported the dinner with a donation of ingredients.",
+				"fr": "A soutenu le dîner grâce à un don d’ingrédients."
+			},
+			"url": "https://www.aramark.ca/",
+			"logo": "images/aramark.png"
 		}
 	],
 	"individuals": [
