@@ -1,5 +1,5 @@
 [turkeys]
-	current = 12
+	current = 64
 	minimum = 0
 	increment = 10
 	goal = 80
