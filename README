@@ -54,6 +54,19 @@ in tools/poster/main.go; they are drawn directly rather than interpreted from
 website CSS. The generator measures text and fails the build if it cannot fit.
 Do not edit or commit the generated PDF or JSON.
 
+Dinner location map
+-------------------
+
+To refresh both map PNGs, run this from the repository root with golang and
+ImageMagick 7 installed:
+
+	go run tools/dinner-map.go
+
+The generator downloads a small Loyola campus extract from OpenStreetMap
+and writes `static/images/dinner-map-en.png` and
+`static/images/dinner-map-fr.png`. Commit the PNGs with map changes. Use
+`--input path/to/loyola.osm` to render from an existing OpenStreetMap XML extract.
+
 Content and translations
 ------------------------
 

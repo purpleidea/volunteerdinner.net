@@ -53,6 +53,8 @@ Sherbrooke.
 Contactez-nous si vous avez des questions sur l’entrée ou les conditions
 d’accessibilité.
 
+[![Plan du campus Loyola indiquant l’entrée de la salle à manger Buzz au pavillon SC, le stationnement accessible par Refectory Road et les arrêts à proximité des bus 51, 105 et 162. Les points verts indiquent les trajets à pied vers l’entrée. Les points rouges indiquent le trajet en voiture depuis la rue West Broadway par Refectory Road jusqu’au stationnement.](/images/dinner-map-fr.png)](/images/dinner-map-fr.png)
+
 ## Vous connaissez quelqu’un qui pourrait en bénéficier?
 
 Partagez ce site avec cette personne. Une invitation personnelle peut aider

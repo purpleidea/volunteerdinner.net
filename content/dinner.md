@@ -49,6 +49,8 @@ on Concordia University’s Loyola campus in NDG, just north of Sherbrooke stree
 Please contact us if you have questions about the entrance or any accessibility
 needs.
 
+[![Map of the Loyola campus showing the Buzz Dining Hall entrance at the SC building, parking off Refectory Road, and nearby stops for buses 51, 105, and 162. Green dots mark walking routes to the entrance. Red dots mark the driving route from West Broadway via Refectory Road to the parking lot.](/images/dinner-map-en.png)](/images/dinner-map-en.png)
+
 ## Know someone who could use a meal?
 
 Please share this website with them. A personal invitation can help someone
