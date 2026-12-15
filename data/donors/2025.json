@@ -15,6 +15,38 @@
 			},
 			"url": "https://www.concordia.ca/hospitality.html",
 			"logo": "images/concordia.png"
+		},
+		{
+			"type": {
+				"en": "Desserts",
+				"fr": "Desserts"
+			},
+			"name": {
+				"en": "Daboom Desserts",
+				"fr": "Daboom Desserts"
+			},
+			"description": {
+				"en": "Donated desserts for the dinner.",
+				"fr": "A offert des desserts pour le dîner."
+			},
+			"url": "https://daboomdesserts.com/",
+			"logo": "images/daboom.png"
+		},
+		{
+			"type": {
+				"en": "Coffee",
+				"fr": "Café"
+			},
+			"name": {
+				"en": "Faro Coffee",
+				"fr": "Faro Coffee"
+			},
+			"description": {
+				"en": "Donated the coffee served at the dinner.",
+				"fr": "A offert le café servi lors du dîner."
+			},
+			"url": "https://farocoffee.com/",
+			"logo": "images/faro.png"
 		}
 	],
 	"individuals": [

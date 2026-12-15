@@ -47,6 +47,54 @@
 			},
 			"url": "https://www.aramark.ca/",
 			"logo": "images/aramark.png"
+		},
+		{
+			"type": {
+				"en": "Desserts",
+				"fr": "Desserts"
+			},
+			"name": {
+				"en": "Daboom Desserts",
+				"fr": "Daboom Desserts"
+			},
+			"description": {
+				"en": "Donated desserts for the dinner.",
+				"fr": "A offert des desserts pour le dîner."
+			},
+			"url": "https://daboomdesserts.com/",
+			"logo": "images/daboom.png"
+		},
+		{
+			"type": {
+				"en": "Equipment",
+				"fr": "Équipement"
+			},
+			"name": {
+				"en": "Tzanet",
+				"fr": "Tzanet"
+			},
+			"description": {
+				"en": "Donated equipment for the dinner.",
+				"fr": "A offert de l’équipement pour le dîner."
+			},
+			"url": "https://tzanet.com/",
+			"logo": "images/tzanet.png"
+		},
+		{
+			"type": {
+				"en": "Coffee",
+				"fr": "Café"
+			},
+			"name": {
+				"en": "Faro Coffee",
+				"fr": "Faro Coffee"
+			},
+			"description": {
+				"en": "Donated the coffee served at the dinner.",
+				"fr": "A offert le café servi lors du dîner."
+			},
+			"url": "https://farocoffee.com/",
+			"logo": "images/faro.png"
 		}
 	],
 	"individuals": [
