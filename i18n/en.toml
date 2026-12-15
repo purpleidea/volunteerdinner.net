@@ -130,6 +130,12 @@
 	other = "Meet the individuals, companies, and organizations who help make this dinner possible."
 [donors_button]
 	other = "See our donors"
+[sponsors_heading]
+	other = "Sponsors and community support"
+[sponsors_body]
+	other = "The donor page also recognizes individual donors and supporters from past years."
+[sponsors_link]
+	other = "See the full donor list"
 [poster_heading]
 	other = "Help spread the word."
 [poster_body]

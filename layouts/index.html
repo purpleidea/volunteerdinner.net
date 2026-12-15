@@ -83,5 +83,26 @@
 	{{ end }}
 	{{ partial "contact.html" (dict "kind" "contact") }}
 	{{ partial "poster-panel.html" . }}
+	{{ with .Site.GetPage "/donors" }}
+	<section class="home-sponsors" aria-labelledby="sponsors-heading">
+		<h2 id="sponsors-heading">{{ i18n "sponsors_heading" }}</h2>
+		{{ with index (hugo.Data.donors | default dict) (string $.Site.Params.activeYear) }}
+		{{ with .organizations }}
+		<ul role="list">
+			{{ range . }}
+			{{ $name := index .name $.Language.Name }}
+			<li>
+				{{ with .logo }}<img class="donor-logo" src="{{ . | relURL }}" alt="{{ $name }}" loading="lazy">{{ else }}{{ $name }}{{ end }}
+			</li>
+			{{ end }}
+		</ul>
+		{{ end }}
+		{{ end }}
+		<p>
+			{{ i18n "sponsors_body" }}
+			<a class="text-link" href="{{ .RelPermalink }}">{{ i18n "sponsors_link" }} <span aria-hidden="true">→</span></a>
+		</p>
+	</section>
+	{{ end }}
 </div>
 {{ end }}

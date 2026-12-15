@@ -130,6 +130,12 @@
 	other = "Découvrez les particuliers, entreprises et organismes qui rendent ce dîner possible."
 [donors_button]
 	other = "Voir nos donateurs"
+[sponsors_heading]
+	other = "Commanditaires et soutien de la communauté"
+[sponsors_body]
+	other = "La page des donateurs remercie aussi les particuliers, ainsi que les donateurs des éditions précédentes."
+[sponsors_link]
+	other = "Voir la liste complète des donateurs"
 [poster_heading]
 	other = "Faites passer le mot."
 [poster_body]

@@ -209,6 +209,21 @@ h3 { font-size: 1.75rem; line-height: 1.25; }
 .story .eyebrow { color: var(--rust); margin-bottom: 1rem; }
 .story .lead { color: var(--muted); margin-top: 1.5rem; }
 .story .text-link { margin-top: 1.5rem; }
+.home-sponsors { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); }
+.home-sponsors h2 { font-size: 1.25rem; }
+.home-sponsors p { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+.home-sponsors ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 1.5rem;
+	list-style: none;
+	margin: 1rem 0 0;
+	padding: 0;
+	color: var(--muted);
+	font-size: .875rem;
+}
+.home-sponsors .donor-logo { margin-bottom: 0; }
 .contact-panel {
 	display: grid;
 	grid-template-columns: 1fr auto;
