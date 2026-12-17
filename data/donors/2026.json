@@ -66,6 +66,22 @@
 		},
 		{
 			"type": {
+				"en": "Onions",
+				"fr": "Oignons"
+			},
+			"name": {
+				"en": "Fresh On Arrival",
+				"fr": "Fresh On Arrival"
+			},
+			"description": {
+				"en": "Donated onions for the dinner.",
+				"fr": "A offert des oignons pour le dîner."
+			},
+			"url": "https://www.freshonarrival.com/",
+			"logo": "images/fresh-on-arrival.png"
+		},
+		{
+			"type": {
 				"en": "Equipment",
 				"fr": "Équipement"
 			},
