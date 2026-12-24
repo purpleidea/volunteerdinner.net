@@ -164,15 +164,17 @@ func drawDonorFigures(pdf *surface, x, y float64) {
 }
 
 func rasterThermometer(svg string) ([]byte, error) {
-	converter := "magick"
-	if _, err := exec.LookPath(converter); err != nil {
-		converter = "convert" // ImageMagick 6
-	}
-	cmd := exec.Command(converter, "-background", "none", "-density", "288", "svg:-", "PNG32:-")
+	// ImageMagick's internal SVG renderer can turn gradient fills black.
+	// https://github.com/ImageMagick/ImageMagick/issues/9093
+	// Once CI has a build with the fix (included in 7.1.2-36), restore
+	// ImageMagick in the workflow and update the README. Use this command
+	// and verify that the liquid and splash retain their red gradient:
+	// magick -background none -density 288 svg:- PNG32:-
+	cmd := exec.Command("rsvg-convert", "--zoom", "3")
 	cmd.Stdin = strings.NewReader(svg)
 	data, err := cmd.Output()
 	if err != nil {
-		return nil, fmt.Errorf("render thermometer with ImageMagick: %w", err)
+		return nil, fmt.Errorf("render thermometer with rsvg-convert: %w", err)
 	}
 	return data, nil
 }
