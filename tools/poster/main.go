@@ -31,6 +31,7 @@ type posterData struct {
 		En, Fr copyText
 	}
 	Email, URL string
+	Thanks     *thankYouData
 }
 
 // Drawing uses points on Letter paper. All text is measured before placement.
@@ -98,20 +99,10 @@ func render(data posterData, output, preview string) error {
 			return fmt.Errorf("both languages require poster title, welcome, note, and help text")
 		}
 	}
-	pdf := newSurface()
-	pdf.Start(gopdf.Config{PageSize: *gopdf.PageSizeLetter})
-	if err := pdf.AddTTFFontData("regular", goregular.TTF); err != nil {
+	pdf, err := startPoster()
+	if err != nil {
 		return err
 	}
-	if err := pdf.AddTTFFontData("bold", gobold.TTF); err != nil {
-		return err
-	}
-	pdf.AddPage()
-	pdf.SetFillColor(251, 247, 239)
-	pdf.RectFromUpperLeftWithStyle(0, 0, 612, 792, "F")
-	pdf.SetFillColor(37, 75, 62)
-	pdf.RectFromUpperLeftWithStyle(18, 18, 576, 6, "F")
-	pdf.SetTextColor(37, 75, 62)
 	obj := &drawing{pdf: pdf}
 	y := obj.block(fmt.Sprintf("VOLUNTEER DINNER  /  LE DÎNER BÉNÉVOLE  ·  %d", data.Year), "bold", 12, 42, 39, 528)
 	y += 25
@@ -137,33 +128,63 @@ func render(data posterData, output, preview string) error {
 	if y > 630 {
 		return fmt.Errorf("poster content reaches %.0f points; shorten wording to fit above the footer at 630", y)
 	}
+	if err := obj.footer(data.Copy.En.Help, data.Copy.Fr.Help, data.URL, data.Email); err != nil {
+		return err
+	}
+	return finishPoster(pdf, output, preview)
+}
+
+const posterFooterTop = 648
+
+func (obj *drawing) footer(helpEn, helpFr, url, email string) error {
+	pdf := obj.pdf
 	pdf.SetFillColor(224, 235, 221)
-	pdf.RectFromUpperLeftWithStyle(18, 648, 576, 126, "F")
+	pdf.RectFromUpperLeftWithStyle(18, posterFooterTop, 576, 126, "F")
 	pdf.SetTextColor(37, 75, 62)
 	pdf.SetStrokeColor(37, 75, 62)
 	pdf.SetLineWidth(0.5)
-	pdf.Line(42, 648, 570, 648)
+	pdf.Line(42, posterFooterTop, 570, posterFooterTop)
 	// An outline version of static/images/plate.svg keeps the graphic crisp
 	// and uses little ink, including when printed in black and white.
 	drawPlate(pdf, 506, 713)
-	if obj.block(data.Copy.En.Help, "bold", 14, 42, 664, 528) > 686 {
+	if obj.block(helpEn, "bold", 14, 42, 664, 528) > 686 {
 		return fmt.Errorf("poster help text exceeds footer space")
 	}
-	end := obj.block(data.Copy.Fr.Help, "regular", 14, 42, 686, 528)
+	end := obj.block(helpFr, "regular", 14, 42, 686, 528)
 	if end > 711 {
 		return fmt.Errorf("poster help text exceeds footer space")
 	}
-	website := strings.TrimSuffix(strings.TrimPrefix(strings.TrimPrefix(data.URL, "https://"), "http://"), "/")
+	website := strings.TrimSuffix(strings.TrimPrefix(strings.TrimPrefix(url, "https://"), "http://"), "/")
 	if obj.block(website, "bold", 25, 42, 714, 440) > 750 {
 		return fmt.Errorf("website address exceeds footer space")
 	}
-	if obj.block(data.Email, "regular", 12, 42, 757, 440) > 780 {
+	if obj.block(email, "regular", 12, 42, 757, 440) > 780 {
 		return fmt.Errorf("email address exceeds footer space")
 	}
-	if obj.err != nil {
-		return obj.err
+	return obj.err
+}
+
+func startPoster() (*surface, error) {
+	pdf := newSurface()
+	pdf.Start(gopdf.Config{PageSize: *gopdf.PageSizeLetter})
+	if err := pdf.AddTTFFontData("regular", goregular.TTF); err != nil {
+		return nil, err
 	}
+	if err := pdf.AddTTFFontData("bold", gobold.TTF); err != nil {
+		return nil, err
+	}
+	pdf.AddPage()
+	pdf.SetFillColor(251, 247, 239)
+	pdf.RectFromUpperLeftWithStyle(0, 0, 612, 792, "F")
+	pdf.SetFillColor(37, 75, 62)
+	pdf.RectFromUpperLeftWithStyle(18, 18, 576, 6, "F")
+	pdf.SetTextColor(37, 75, 62)
+	return pdf, nil
+}
+
+func finishPoster(pdf *surface, output, preview string) error {
 	// Inset the frame by a quarter inch to accommodate printer margins.
+	pdf.SetStrokeColor(37, 75, 62)
 	pdf.SetLineWidth(0.75)
 	pdf.Line(18, 18, 594, 18)
 	pdf.Line(594, 18, 594, 774)
@@ -191,6 +212,7 @@ func main() {
 	input := flag.String("input", "public/poster/index.json", "Hugo poster JSON export")
 	output := flag.String("output", "public/poster.pdf", "destination PDF")
 	preview := flag.String("preview", "public/poster.svg", "destination SVG preview")
+	imageRoot := flag.String("image-root", "public", "root for sponsor logo paths")
 	flag.Usage = func() {
 		fmt.Fprintln(flag.CommandLine.Output(), "Usage: poster [options]")
 		flag.VisitAll(func(option *flag.Flag) {
@@ -226,6 +248,9 @@ func main() {
 		var data posterData
 		if err := json.Unmarshal(contents, &data); err != nil {
 			return err
+		}
+		if data.Thanks != nil {
+			return renderThanks(data, *imageRoot, *output, *preview)
 		}
 		return render(data, *output, *preview)
 	}()

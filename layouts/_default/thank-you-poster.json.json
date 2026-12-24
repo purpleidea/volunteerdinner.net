@@ -1,0 +1,29 @@
+{{- $year := string .Site.Params.activeYear -}}
+{{- $donations := index hugo.Data.donations $year -}}
+{{- $turkeys := $donations.turkeys -}}
+{{- if or (not (isset $turkeys "current")) (lt (int $turkeys.current) 0) (le (int $turkeys.increment) 0) -}}
+	{{- errorf "Thank-you poster requires a turkey tally and positive increment in data/donations/%s.toml" $year -}}
+{{- else -}}
+	{{- $count := int $turkeys.current -}}
+	{{- /* A zero tally still needs a positive span to draw the full artwork. */ -}}
+	{{- $art := partial "turkey-thermometer.html" (dict "liquidID" "turkey-thermometer-liquid" "fill" 1.0 "minimum" 0 "maximum" (int (math.Max 1 $count)) "increment" (int $turkeys.increment) "labels" false "splash" true "standalone" true) -}}
+	{{- $copy := dict -}}
+	{{- range .AllTranslations -}}
+		{{- $copy = merge $copy (dict .Language.Name (.Render "thank-you-poster-copy" | transform.Unmarshal)) -}}
+	{{- end -}}
+	{{- $logos := slice -}}
+	{{- range (index hugo.Data.donors $year).organizations -}}
+		{{- with .logo -}}
+			{{- $logos = $logos | append . -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $thanks := dict "count" $count "copy" $copy "thermometer" (string $art) "logos" $logos -}}
+	{{- with $donations.individual_donations -}}
+		{{- $suffix := cond (default false .is_minimum) "+" "" -}}
+		{{- with .total_cad -}}
+			{{- $precision := cond (eq (float .) (float (int .))) 0 2 -}}
+			{{- $thanks = merge $thanks (dict "individualTotal" (printf "$%s%s" (lang.FormatNumberCustom $precision . "- . ,") $suffix)) -}}
+		{{- end -}}
+	{{- end -}}
+	{{- dict "year" (int $year) "url" .Site.Home.Permalink "email" hugo.Data.contact.email "thanks" $thanks | jsonify -}}
+{{- end -}}

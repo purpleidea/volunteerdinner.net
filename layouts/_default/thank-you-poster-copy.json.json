@@ -1,0 +1,2 @@
+{{- $count := int (index hugo.Data.donations (string .Site.Params.activeYear)).turkeys.current -}}
+{{- dict "title" (i18n "thank_you_poster_title") "message" (i18n "thank_you_poster_message") "sponsors" (i18n "thank_you_poster_sponsors") "turkeys" (i18n "turkey_progress_total" $count) "help" (i18n "poster_help") "individualDonors" (i18n "thank_you_poster_individual_donors") | jsonify -}}

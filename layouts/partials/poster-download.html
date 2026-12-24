@@ -1,0 +1,12 @@
+{{ $pdf := printf "%s.pdf" .asset | relURL }}
+<div class="container inner-page">
+	<header class="page-heading"><h1>{{ .title }}</h1></header>
+	<div class="prose">
+		{{ with .intro }}<p>{{ . }}</p>{{ end }}
+		<p><a class="button" href="{{ $pdf }}" download>{{ i18n "poster_download" }}</a></p>
+		<p>{{ i18n "poster_format" }}</p>
+		<a class="poster-preview" href="{{ $pdf }}">
+			<img src="{{ printf "%s.svg" .asset | relURL }}" width="612" height="792" alt="{{ .alt }}">
+		</a>
+	</div>
+</div>

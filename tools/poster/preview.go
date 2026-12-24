@@ -98,6 +98,18 @@ func (obj *surface) Curve(x0, y0, x1, y1, x2, y2, x3, y3 float64, style string) 
 	fmt.Fprintf(&obj.svg, `<path d="M%g %g C%g %g %g %g %g %g" fill="none" stroke="%s" stroke-width="%g"/>`, x0, y0, x1, y1, x2, y2, x3, y3, obj.stroke, obj.lineWidth)
 }
 
+func (obj *surface) image(data []byte, x, y, width, height float64) error {
+	holder, err := gopdf.ImageHolderByBytes(data)
+	if err != nil {
+		return err
+	}
+	if err := obj.ImageByHolder(holder, x, y, &gopdf.Rect{W: width, H: height}); err != nil {
+		return err
+	}
+	fmt.Fprintf(&obj.svg, `<image x="%g" y="%g" width="%g" height="%g" href="data:image/png;base64,%s"/>`, x, y, width, height, base64.StdEncoding.EncodeToString(data))
+	return nil
+}
+
 func (obj *surface) writePreview(path string) error {
 	obj.svg.WriteString(`</svg>`)
 	return os.WriteFile(path, []byte(obj.svg.String()), 0644)

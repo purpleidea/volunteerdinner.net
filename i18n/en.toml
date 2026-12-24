@@ -158,3 +158,14 @@
 	other = "Bilingual English / French poster. One page, Letter size (8½ × 11 inches)."
 [poster_preview_alt]
 	other = "Preview of the bilingual dinner poster. Open the PDF to read or print it."
+
+[thank_you_poster_title]
+	other = "Thank you!"
+[thank_you_poster_message]
+	other = "To our volunteers, sponsors, and individual donors who make this dinner possible."
+[thank_you_poster_sponsors]
+	other = "Our sponsors"
+[thank_you_poster_individual_donors]
+	other = "From individual donors"
+[thank_you_poster_preview_alt]
+	other = "Preview of the bilingual poster thanking volunteers, sponsors, and individual donors."

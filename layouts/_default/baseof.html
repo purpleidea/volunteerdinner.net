@@ -9,7 +9,7 @@
 	<title>{{ $title }}</title>
 	{{- $description := .Description | default .Site.Params.description }}
 	<meta name="description" content="{{ $description }}">
-	{{ if eq .Kind "404" }}
+	{{ if or (eq .Kind "404") .Sitemap.Disable }}
 	<meta name="robots" content="noindex">
 	{{ else }}
 	<link rel="canonical" href="{{ .Permalink }}">

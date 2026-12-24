@@ -158,3 +158,14 @@
 	other = "Affiche bilingue français / anglais. Une page, format lettre (8½ × 11 pouces)."
 [poster_preview_alt]
 	other = "Aperçu de l’affiche bilingue du repas. Ouvrez le PDF pour la lire ou l’imprimer."
+
+[thank_you_poster_title]
+	other = "Merci !"
+[thank_you_poster_message]
+	other = "À nos bénévoles, commanditaires et donateurs individuels qui rendent ce repas possible."
+[thank_you_poster_sponsors]
+	other = "Nos commanditaires"
+[thank_you_poster_individual_donors]
+	other = "De donateurs individuels"
+[thank_you_poster_preview_alt]
+	other = "Aperçu de l’affiche bilingue de remerciement aux bénévoles, aux commanditaires et aux donateurs individuels."
