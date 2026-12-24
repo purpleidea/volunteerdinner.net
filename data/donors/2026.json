@@ -111,6 +111,22 @@
 			},
 			"url": "https://farocoffee.com/",
 			"logo": "images/faro.png"
+		},
+		{
+			"type": {
+				"en": "IT Services",
+				"fr": "Services informatiques"
+			},
+			"name": {
+				"en": "m9rx corporation",
+				"fr": "m9rx corporation"
+			},
+			"description": {
+				"en": "Provided IT services for the dinner at no charge.",
+				"fr": "A offert des services informatiques pour le dîner."
+			},
+			"url": "https://m9rx.com/",
+			"logo": "images/m9rx.png"
 		}
 	],
 	"individuals": [
